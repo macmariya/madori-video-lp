@@ -225,7 +225,11 @@ try {
 }
 
 // メール本文（通知・自動返信で共通の「内容の控え」）
-$yen = static fn(?int $n): string => $n === null ? '写真の枚数を伺ってお見積りします' : number_format($n) . '円';
+// 工務店向けページ（/koumuten/。着工前の完成イメージ動画）から来た相談は写真の枚数で決まらないので、要見積の文面を替える（2026-12-14）
+$isKoumae = strpos((string)$in('source_page'), 'plan=koumae') !== false;
+$yen = static fn(?int $n): string => $n === null
+    ? ($isKoumae ? '図面と仕上表を拝見してお見積りします' : '写真の枚数を伺ってお見積りします')
+    : number_format($n) . '円';
 $usageLabels = implode('、', array_map(fn($u) => option_label($form, 'usage', $u), $usage));
 $lines = [
     '受付番号：' . $publicId,
@@ -269,7 +273,9 @@ $replyBody = "{$companyName}\n{$contactName} 様\n\n"
     . "AI内覧動画のお問い合わせをいただき、ありがとうございます。\n"
     . "次の内容で受け付けました。内容を確認のうえ、担当者から折り返しご連絡します。\n\n"
     . "--------------------------------\n{$replySummary}\n--------------------------------\n\n"
-    . "料金の目安は、室内写真の枚数から出したものです。正式な金額は、写真と間取り図を拝見してからお見積りします。\n"
+    . ($isKoumae
+        ? "着工前の完成イメージ動画の料金は、図面と仕上表を拝見してからお見積りします。\n"
+        : "料金の目安は、室内写真の枚数から出したものです。正式な金額は、写真と間取り図を拝見してからお見積りします。\n")
     . "このメールにお心当たりがない場合は、お手数ですがこのまま破棄してください。\n\n"
     . "マクマリ\n{$contact}\nhttps://madori.macmariya.com/\n";
 $r = send_mail($config, $emailNorm, "【マクマリ】お問い合わせを受け付けました（受付番号 {$publicId}）", $replyBody, $contact);

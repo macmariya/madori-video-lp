@@ -250,6 +250,11 @@ const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || '1x00000000000000000
     note.className = 'note note-strong';
     note.textContent = '着工前の完成イメージ動画（図面と仕上表から作るもの）のご相談として承ります。室内写真の枚数は「まだ分からない」のままで構いません。建物の規模と、動画に入れたい部屋をご質問・ご要望の欄にお書きください。料金は図面を拝見してお見積りします。';
     form.prepend(note);
+    // 流入元を残す（source_page は普段 /contact/ だけになる。PHP はこの印で控えの「料金の目安」の文面を替える）
+    set('source_page', location.pathname + '?plan=koumae');
+    // 縦型の版は工務店向けでは料金が決まっていないので、「無料」と書かない
+    const vert = form.querySelector('input[name="wants_vertical"]');
+    if (vert && vert.parentElement) vert.parentElement.lastChild.textContent = ' 縦型（9:16）の版も相談したい（YouTubeショート・Instagramリール向け）';
   }
   sel.addEventListener('change', update);
   update();
