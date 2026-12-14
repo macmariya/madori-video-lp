@@ -238,6 +238,19 @@ const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || '1x00000000000000000
     const yen = pricing.base_price + Math.max(0, n - pricing.base_photos) * pricing.per_extra_photo;
     out.innerHTML = `料金の目安 <strong>${yen.toLocaleString('ja-JP')}円</strong>（修正1回込み）`;
   };
+  // 工務店向けページ（/koumuten/）から ?plan=koumae で来たときは、着工前の完成イメージ動画の相談として初期値を変える。
+  // PHP と DB の項目は変えない（写真の枚数は「まだ分からない」で送れ、料金の目安は出ない）。相談の種類はご質問欄の 1 行目に入る
+  if (q.get('plan') === 'koumae') {
+    const builder = form.querySelector('input[name="customer_type"][value="builder"]');
+    if (builder) builder.checked = true;
+    if ([...sel.options].some((o) => o.value === 'unknown')) sel.value = 'unknown';
+    const msg = form.elements.namedItem('message');
+    if (msg && !msg.value) msg.value = '【着工前の完成イメージ動画（図面と仕上表から）のご相談】\n';
+    const note = document.createElement('p');
+    note.className = 'note note-strong';
+    note.textContent = '着工前の完成イメージ動画（図面と仕上表から作るもの）のご相談として承ります。室内写真の枚数は「まだ分からない」のままで構いません。建物の規模と、動画に入れたい部屋をご質問・ご要望の欄にお書きください。料金は図面を拝見してお見積りします。';
+    form.prepend(note);
+  }
   sel.addEventListener('change', update);
   update();
 

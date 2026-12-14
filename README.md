@@ -30,6 +30,17 @@
 - 音（BGM・環境音・効果音）は Stable Audio 3 で作っているので、写真の扱いの節の「Powered by Stability AI」は消さない（Stability AI Community License 第 IV 条 (a)。blog-vault `31_Project/間取り図動画/60_Sales/権利確認.md` §8）
 - 環境音は室内の音だけと書いている。屋外の音（鳥・車など）は、物件の周りの環境を実際より良く見せるおそれがあるので標準にしない（`01_マネタイズ設計.md` §1.9）
 
+## 工務店向けページ（/koumuten/。2026-12-14 追加）
+
+図面と仕上表から作る、着工前の完成イメージ動画のページ。室内写真から作る内覧動画（トップページ）とは別の商品として書く。文言の正本は `src/pages/koumuten/index.astro` と `src/data/site.ts` の `KOUMAE` の節。経緯は blog-vault の `31_Project/間取り図動画/25_工務店向けと写真なし生成の検討.md`・`26_架空平屋着工前サンプル制作.md`。
+
+- 料金は載せず「図面を拝見してお見積り」にする（2026-12-14 ユーザー決定）。納期・修正回数・仕様違いの動画の扱いも決まっていないので、数字を書かない
+- 「品番どおりに再現」「実物と同じ質感」は書かない（実在の品番からの再現は試した範囲が狭く、制作例も金物の色が仕上表と違う）。メーカーのカタログ画像は使わない、と書く
+- 制作例は架空の平屋で、図面・仕上表・室内の画像も AI 生成と同じ場所に書く。仕様違いの比較は静止画と書く
+- 制作例の動画は YouTube に埋め込む。**`KOUMAE_VIDEO.id` が空のあいだはポスターだけが出るので、ID を入れるまで公開しない**
+- 見積フォームへのリンクは `/contact/?plan=koumae`。フォームの画面側だけで、依頼者の種類を「工務店・ハウスメーカー」、写真の枚数を「まだ分からない」（料金の目安は出ない）にし、ご質問欄の 1 行目に相談の種類を入れる。PHP・DB・同期の項目は変えていない
+- 素材は `bash scripts/make_koumae_media.sh` と `scripts/make_ogp_koumae.py`（`public/media/koumae-*`・`public/ogp-koumae.jpg`）。sips は JPEG に EXIF を書くので使わない
+
 ## アクセス解析（2026-11-10 追加）
 
 - 本番ビルドだけ、全ページに GA4 のタグを入れる（`src/layouts/Base.astro`）。測定 ID はブログ www.macmariya.com と同じ `G-M8F6S44L6B` で、GA ではホスト名 `madori.macmariya.com` で絞って見る。プライバシーポリシー（www.macmariya.com/policy）はサブドメインとアクセス解析の Cookie を対象にしている
