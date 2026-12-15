@@ -138,12 +138,51 @@ const contact = KOUMAE.contactUrl;
             <span class="scene-num">03</span>
             <p>規格住宅やモデルプランを、建てる前から自社サイトやSNSで動画で紹介したい</p>
           </li>
+          <li class="scene">
+            <span class="scene-num">04</span>
+            <p>建て替えや平屋のモデルプランを、建てた実例がまだ無いうちから、相談会や見学会の前にお見せしたい</p>
+          </li>
+          <li class="scene">
+            <span class="scene-num">05</span>
+            <p>チラシやSNSのQRコードから、スマホで見られる縦の動画を用意したい</p>
+          </li>
         </ul>
       </div>
     </section>
 
+    <!-- 伝えられること・伝えられないこと -->
+    <section class="section" id="scope">
+      <div class="wrap">
+        <p class="eyebrow">動画で伝えられること</p>
+        <h2>伝えられること・伝えられないこと</h2>
+        <p class="section-lead">完成イメージ動画は、図面と仕上表から作れることだけを映像にします。暖かさや性能を、映像の色や演出で印象づけることはしません。</p>
+        <div class="terms-grid">
+          <div>
+            <h3>伝えられること</h3>
+            <ul class="dot-list">
+              <li>部屋のつながり、広さの感じ、天井の高さ</li>
+              <li>歩く順路と、図面から測った距離（図面上の扉の中心どうしの距離です）</li>
+              <li>段差の有無（図面に書かれた範囲で）</li>
+              <li>収納の場所と大きさ、扉の開き方</li>
+              <li>床や扉の色の組み合わせ（仕様違いの比較）</li>
+            </ul>
+          </div>
+          <div>
+            <h3>伝えられないこと</h3>
+            <ul class="dot-list">
+              <li>暖かさ、部屋ごとの温度の差</li>
+              <li>気密・断熱の性能、光熱費</li>
+              <li>実物の質感、品番どおりの色</li>
+              <li>住み心地</li>
+            </ul>
+            <p class="note">暖かさ・気密・断熱・光熱費は、映像では伝えられません。工務店さまのご説明や測定値と組み合わせてお使いください。測定値は、工務店さまからいただいた数値と出典（測定日・物件）をそのまま文字のカードで入れられます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 流れ -->
-    <section class="section" id="flow">
+    <section class="section section-tint" id="flow">
       <div class="wrap">
         <p class="eyebrow">制作の流れ</p>
         <h2>図面と仕上表を受け取ってから、納品まで</h2>
@@ -170,22 +209,25 @@ const contact = KOUMAE.contactUrl;
     </section>
 
     <!-- 料金 -->
-    <section class="section section-tint" id="price">
+    <section class="section" id="price">
       <div class="wrap">
         <p class="eyebrow">料金</p>
         <h2>料金は、図面と仕上表を拝見してお見積りします</h2>
         <p class="section-lead">建物の規模と、動画に入れる部屋の数で変わります。作れるかどうかと料金・納期は、ご注文の前にお伝えします。お見積り・ご相談は無料です。</p>
+        <p class="section-lead">初めてご相談いただく工務店さまには、お手元の図面と仕上表から、1部屋（LDKなど。部屋はお選びいただけます）のサンプル動画を無料でお作りします。1社につき1回です。</p>
         <h3 class="sub-heading">納品物</h3>
         <dl class="spec">
           <div class="spec-row"><dt>動画</dt><dd>mp4（横 1920×1080）。BGM・室内の音・効果音の入った版と、音なしの版</dd></div>
-          <div class="spec-row"><dt>表示</dt><dd>部屋名のテロップ、冒頭と最後の間取り図と順路のカード、画面右上のAI生成の表示</dd></div>
-          <div class="spec-row"><dt>そのほか</dt><dd>仕様違いの比較や縦型（スマホ向け）の版は、ご希望を伺ってお見積りします</dd></div>
+          <div class="spec-row"><dt>縦型</dt><dd>スマホ向けの縦型（1080×1920）の版も、ご希望があれば無料でお付けします</dd></div>
+          <div class="spec-row"><dt>表示</dt><dd>部屋名と帖数のテロップ、冒頭と最後の間取り図と順路のカード、画面右上のAI生成の表示</dd></div>
+          <div class="spec-row"><dt>選べる表示</dt><dd>歩く順路と図面上の距離のカード、段差のカード、工務店さまの測定値のカード（数値と出典は工務店さまからいただいたとおりに書きます）</dd></div>
+          <div class="spec-row"><dt>そのほか</dt><dd>仕様違いの比較は、ご希望を伺ってお見積りします</dd></div>
         </dl>
       </div>
     </section>
 
     <!-- 注意・条件 -->
-    <section class="section" id="terms">
+    <section class="section section-tint" id="terms">
       <div class="wrap">
         <div class="caution">
           <h2 class="caution-title">完成イメージ動画についてのご注意</h2>
@@ -210,7 +252,7 @@ const contact = KOUMAE.contactUrl;
           </div>
           <div>
             <h3>お預かりする図面の扱い</h3>
-            <p>映像の生成は、手元のPCで動かしている動画生成AI「MiniMax H3」で行います。音は、手元のPCで動かしている音声生成AI「Stable Audio 3」で作ります（Powered by Stability AI）。図面の読み取りと仕上がりの確認には、AIアシスタントを使います。部屋ごとの完成イメージの画像は外部の画像生成サービスで作るため、ご注文の前にご相談します。施主さまのお名前や住所が分かる部分は、外部のサービスに渡す前に消します。</p>
+            <p>映像の生成は、手元のPCで動かしている動画生成AI「MiniMax H3」で行います。音は、手元のPCで動かしている音声生成AI「Stable Audio 3」で作ります（Powered by Stability AI）。図面の読み取りと仕上がりの確認には、AIアシスタントを使います。部屋ごとの完成イメージの画像は、外部の画像生成サービス（OpenAI）で作ります。渡すのは、図面から作った立体の下描き（色の無い面と箱の画像）と、仕上げの色・柄の言葉だけで、図面そのものや施主さまのお名前・住所は渡しません。このサービスは、渡した内容をAIの学習に使わない設定にしています。外部のサービスに渡してよいかは、ご注文の前に確かめます。ご了承いただけない場合は、お引き受けできないことがあります。</p>
             <p>お預かりした図面・仕上表と制作データは、納品から30日後に削除します。</p>
           </div>
         </div>
@@ -218,7 +260,7 @@ const contact = KOUMAE.contactUrl;
     </section>
 
     <!-- FAQ -->
-    <section class="section section-tint" id="faq">
+    <section class="section" id="faq">
       <div class="wrap wrap-narrow">
         <p class="eyebrow">FAQ</p>
         <h2>よくあるご質問</h2>
@@ -267,6 +309,7 @@ const contact = KOUMAE.contactUrl;
   .koumae-plan figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
   .koumae-input-title { font-weight: 800; color: var(--navy); margin: 0 0 8px; }
   .koumae-variant { aspect-ratio: 3 / 2; }
+  #scope .note { margin-top: 16px; }   /* 箇条書きの直後の注記が詰まらないよう間を空ける */
   .koumae-vs { visibility: hidden; }   /* A 案と B 案は変換ではなく並列なので、矢印を出さない（間隔だけ残す） */
   @media (max-width: 900px) { .koumae-input { grid-template-columns: 1fr; gap: 20px; } }
 </style>

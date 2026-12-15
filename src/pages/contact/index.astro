@@ -252,9 +252,7 @@ const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || '1x00000000000000000
     form.prepend(note);
     // 流入元を残す（source_page は普段 /contact/ だけになる。PHP はこの印で控えの「料金の目安」の文面を替える）
     set('source_page', location.pathname + '?plan=koumae');
-    // 縦型の版は工務店向けでは料金が決まっていないので、「無料」と書かない
-    const vert = form.querySelector('input[name="wants_vertical"]');
-    if (vert && vert.parentElement) vert.parentElement.lastChild.textContent = ' 縦型（9:16）の版も相談したい（YouTubeショート・Instagramリール向け）';
+    // 縦型の版は工務店向けでも、希望すれば無料（2026-12-15 決定）。表示は既定の「無料」の文のままにする
   }
   sel.addEventListener('change', update);
   update();
