@@ -9,8 +9,8 @@ import { SITE, KOUMAE, KOUMAE_VIDEO, KOUMAE_FINISH, KOUMAE_FLOW, KOUMAE_FAQ } fr
 const contact = KOUMAE.contactUrl;
 ---
 <Base
-  title="図面と仕上表から作る、着工前の完成イメージ動画｜工務店・設計事務所さま向け"
-  description="まだ建っていない家を、平面図と仕上表（床・建具・キッチンの色や柄）から、部屋の中を歩いて見て回るAIの完成イメージ動画にします。契約前のご提案や着工前の仕様の確認に。料金は図面を拝見してお見積りします。石川県から全国に対応します。"
+  title="図面・仕上表・施工事例の写真から作る、着工前の完成イメージ動画｜工務店・設計事務所さま向け"
+  description="まだ建っていない家を、平面図と仕上表（床・建具・キッチンの色や柄）から、工務店さまの施工事例の写真を見た目の手本にして、部屋の中を歩いて見て回るAIの完成イメージ動画にします。契約前のご提案や着工前の仕様の確認に。料金は図面を拝見してお見積りします。石川県から全国に対応します。"
   path={KOUMAE.path}
   jsonLd={false}
   ogImage="/ogp-koumae.jpg"
@@ -38,15 +38,15 @@ const contact = KOUMAE.contactUrl;
       <div class="wrap hero-inner">
         <p class="pill">工務店・設計事務所さま向け</p>
         <h1 class="hero-title">
-          <span class="hero-title-sub">図面と仕上表から作る</span>
+          <span class="hero-title-sub">図面・仕上表・<span class="koumae-title-line">施工事例から作る</span></span>
           着工前の<span class="koumae-title-line">完成イメージ動画</span>
         </h1>
         <p class="hero-lead">
-          まだ建っていない家を、平面図と仕上表（床・建具・キッチンの色や柄）から、部屋の中を歩いて見て回る動画にします。室内の写真は要りません。契約前のご提案や、着工前の仕様の確認にお使いいただけます。
+          まだ建っていない家を、平面図と仕上表（床・建具・キッチンの色や柄）から、部屋の中を歩いて見て回る動画にします。室内の質感や光は、工務店さまの施工事例の写真を手本にして描きます。契約前のご提案や、着工前の仕様の確認にお使いいただけます。
         </p>
         <ul class="hero-facts">
           <li><span class="fact-k">料金</span><span class="fact-v">図面を拝見してお見積り</span></li>
-          <li><span class="fact-k">資料</span><span class="fact-v">平面図と仕上表</span></li>
+          <li><span class="fact-k">資料</span><span class="fact-v">平面図・仕上表・施工事例の写真</span></li>
           <li><span class="fact-k">対応</span><span class="fact-v">石川県から全国</span></li>
         </ul>
         <div class="hero-cta">
@@ -55,32 +55,32 @@ const contact = KOUMAE.contactUrl;
         </div>
       </div>
       <p class="ai-badge">AI生成映像</p>
-      <p class="hero-caption">映像は架空の物件（図面・仕上表・室内の画像もAIで生成）の制作例です</p>
+      <p class="hero-caption">映像は架空の物件（図面・仕上表・室内の画像もAIで生成。見た目は既存の住宅の写真を手本にしました）の制作例です</p>
     </section>
 
     <!-- 制作例 -->
     <section class="section section-tint" id="example">
       <div class="wrap">
         <p class="eyebrow">制作例</p>
-        <h2>平面図と仕上表の言葉だけから作った例</h2>
-        <p class="note note-strong">この例は架空の物件で、平面図・仕上表・室内の画像もAIで作ったものです。実在の製品の写真やカタログ画像は使っていません。</p>
+        <h2>平面図と仕上表に、既存の住宅の写真を手本として作った例</h2>
+        <p class="note note-strong">この例は架空の物件で、平面図・仕上表・室内の画像もAIで作ったものです。室内の質感や光は、当方で撮影した既存の住宅の室内写真を手本にしました（手本の写真は動画に出していません）。メーカーのカタログ画像は使っていません。</p>
         <div class="main-example">
           {KOUMAE_VIDEO.id ? (
             <YouTube video={KOUMAE_VIDEO} />
           ) : (
-            <img class="koumae-poster" src={KOUMAE_VIDEO.poster} alt="制作例の1コマ。LDKの掃き出し窓2つとオーク色の床" width="960" height="540" loading="lazy" decoding="async" />
+            <img class="koumae-poster" src={KOUMAE_VIDEO.poster} alt="制作例の1コマ。LDKの腰窓と掃き出し窓、奥に対面キッチン、オーク色の床" width="960" height="540" loading="lazy" decoding="async" />
           )}
           <div class="main-example-text">
             <p class="example-label">{KOUMAE_VIDEO.label}</p>
             <p class="example-meta">{KOUMAE_VIDEO.meta}</p>
-            <p>玄関からホールを通ってLDKへ入り、キッチンと窓側を見てから洋室へ進みます。各部屋に部屋名のテロップ、冒頭と最後に間取り図と歩く順路のカード、最後に仕様違いの比較を入れています。</p>
+            <p>玄関からホールを通ってLDKへ入り、リビングとキッチンを見てから、前室を通ってトイレ・洗面脱衣室・浴室、主寝室、洋室の順に回ります。各部屋に部屋名のテロップ、冒頭に間取り図と歩く順路のカードを入れ、最後に寝室からトイレ・洗面脱衣室・台所までの図面上の距離、この間取りのポイント、動画で分かること・分からないことのカードを入れています。</p>
           </div>
         </div>
 
         <h3 class="sub-heading">この例で使った資料</h3>
         <div class="koumae-input">
           <figure class="koumae-plan">
-            <img src="/media/koumae-plan.jpg" alt="平屋2LDKの平面図。玄関・ホール・LDK・洋室・主寝室・浴室・洗面・トイレ" width="1200" height="1002" loading="lazy" decoding="async" />
+            <img src="/media/koumae-plan.jpg" alt="平屋2LDKの平面図。玄関・ホール・LDK・洋室・主寝室・浴室・洗面脱衣室・トイレ" width="1200" height="802" loading="lazy" decoding="async" />
             <figcaption>平面図（寸法入り）</figcaption>
           </figure>
           <div>
@@ -88,7 +88,7 @@ const contact = KOUMAE.contactUrl;
             <dl class="spec">
               {KOUMAE_FINISH.map((d) => (<div class="spec-row"><dt>{d.k}</dt><dd>{d.v}</dd></div>))}
             </dl>
-            <p class="note">メーカー名や品番ではなく、色と柄の言葉で書いた仕上表です。実際のご依頼では、お手元の仕上表や採用部材の一覧をそのままお送りください。</p>
+            <p class="note">メーカー名や品番ではなく、色と柄の言葉で書いた仕上表です。この表に加えて、当方で撮影した既存の住宅の室内写真（公開していません）を見た目の手本にしました。実際のご依頼では、お手元の仕上表や採用部材の一覧をそのままお送りください。施工事例の写真があれば、あわせてお送りください。</p>
           </div>
         </div>
       </div>
@@ -100,21 +100,21 @@ const contact = KOUMAE.contactUrl;
         <p class="eyebrow">仕様違いの比較</p>
         <h2>床やキッチンの色で迷ったときに、同じ構図で並べて見られます</h2>
         <p class="section-lead">
-          同じ間取り・同じ構図のまま、床とキッチンの扉の色だけを替えた比較の画像です。施主さまが床材や建具の色で迷われているときに、A案とB案を並べてお見せできます。
+          同じ間取り・同じ構図のまま、床とキッチンの立ち上がり（ダイニング側の腰の高さの面）の色だけを替えた比較の画像です。施主さまが床材や建具の色で迷われているときに、A案とB案を並べてお見せできます。
         </p>
         <figure class="compare">
           <div class="compare-pair">
             <div class="compare-item koumae-variant">
               <span class="compare-tag">A案</span>
-              <img src="/media/koumae-a.jpg" alt="A案のLDK。オーク色の床と、グレージュの扉のキッチン" width="840" height="560" loading="lazy" decoding="async" />
+              <img src="/media/koumae-a.jpg" alt="A案のLDK。オーク色の床と、グレージュの立ち上がりの対面キッチン" width="840" height="560" loading="lazy" decoding="async" />
             </div>
             <span class="compare-arrow koumae-vs" aria-hidden="true"></span>
             <div class="compare-item koumae-variant">
               <span class="compare-tag compare-tag-accent">B案</span>
-              <img src="/media/koumae-b.jpg" alt="B案のLDK。ウォールナット色の床と、白い扉のキッチン" width="840" height="560" loading="lazy" decoding="async" />
+              <img src="/media/koumae-b.jpg" alt="B案のLDK。ウォールナット色の床と、白い立ち上がりの対面キッチン" width="840" height="560" loading="lazy" decoding="async" />
             </div>
           </div>
-          <figcaption>A案：オーク色の床・グレージュのキッチン ／ B案：ウォールナット色の床・白いキッチン</figcaption>
+          <figcaption>A案：オーク色の床・グレージュの立ち上がり ／ B案：ウォールナット色の床・白い立ち上がり</figcaption>
         </figure>
         <p class="note">比較は静止画です。色違いの動画を作るかどうかを含めて、内容を伺ってお見積りします。画像はAIで生成したもので、色味・質感は実物と異なります。</p>
       </div>
@@ -155,7 +155,7 @@ const contact = KOUMAE.contactUrl;
       <div class="wrap">
         <p class="eyebrow">動画で伝えられること</p>
         <h2>伝えられること・伝えられないこと</h2>
-        <p class="section-lead">完成イメージ動画は、図面と仕上表から作れることだけを映像にします。暖かさや性能を、映像の色や演出で印象づけることはしません。</p>
+        <p class="section-lead">完成イメージ動画は、図面・仕上表・施工事例の写真から分かることだけを映像にします。暖かさや性能を、映像の色や演出で印象づけることはしません。</p>
         <div class="terms-grid">
           <div>
             <h3>伝えられること</h3>
@@ -185,7 +185,7 @@ const contact = KOUMAE.contactUrl;
     <section class="section section-tint" id="flow">
       <div class="wrap">
         <p class="eyebrow">制作の流れ</p>
-        <h2>図面と仕上表を受け取ってから、納品まで</h2>
+        <h2>図面・仕上表・施工事例の写真を受け取ってから、納品まで</h2>
         <ol class="flow">
           {KOUMAE_FLOW.map((f, i) => (
             <li class="flow-step">
@@ -201,9 +201,10 @@ const contact = KOUMAE.contactUrl;
             <li>平面図（寸法の入ったもの。実施設計図やプラン図）</li>
             <li>天井の高さ（分かれば窓の高さも）</li>
             <li>仕上表か、採用する部材の一覧（床・壁・建具・キッチンなど。色や柄の説明か、品番）</li>
+            <li>施工事例の室内写真（任意。床・建具・キッチンなどの仕様が、今回のプランに近い事例。人物・表札・住所の分かる物が写っていないもの）</li>
             <li>動画に入れたい部屋と、特に見せたい所</li>
           </ul>
-          <p class="note">メーカーのカタログ画像は、生成の参考には使いません（利用条件で、画像の改変や第三者への送信が認められていないものがあるためです）。図面から読み取れない点は、お尋ねすることがあります。</p>
+          <p class="note">施工事例の写真は、部屋ごとの完成イメージの画像を作るときに、質感や光の手本にします。写真そのものは動画に出しません。写真が無い場合は、仕上表の言葉だけで描きます。メーカーのカタログ画像は、生成の参考には使いません（利用条件で、画像の改変や第三者への送信が認められていないものがあるためです）。図面から読み取れない点は、お尋ねすることがあります。</p>
         </div>
       </div>
     </section>
@@ -214,7 +215,7 @@ const contact = KOUMAE.contactUrl;
         <p class="eyebrow">料金</p>
         <h2>料金は、図面と仕上表を拝見してお見積りします</h2>
         <p class="section-lead">建物の規模と、動画に入れる部屋の数で変わります。作れるかどうかと料金・納期は、ご注文の前にお伝えします。お見積り・ご相談は無料です。</p>
-        <p class="section-lead">初めてご相談いただく工務店さまには、お手元の図面と仕上表から、1部屋（LDKなど。部屋はお選びいただけます）のサンプル動画を無料でお作りします。1社につき1回です。</p>
+        <p class="section-lead">初めてご相談いただく工務店さまには、お手元の図面と仕上表（施工事例の写真があれば、あわせて）から、1部屋（LDKなど。部屋はお選びいただけます）のサンプル動画を無料でお作りします。1社につき1回です。</p>
         <h3 class="sub-heading">納品物</h3>
         <dl class="spec">
           <div class="spec-row"><dt>動画</dt><dd>mp4（横 1920×1080）。BGM・室内の音・効果音の入った版と、音なしの版</dd></div>
@@ -233,7 +234,8 @@ const contact = KOUMAE.contactUrl;
           <h2 class="caution-title">完成イメージ動画についてのご注意</h2>
           <ul>
             <li>映像はAIで生成した完成イメージで、意匠を確かめるためのものです。色味・質感・納まり・金物の形や色は、実物と異なります</li>
-            <li>仕上表の色や柄は言葉で指定して描くため、採用する商品と同じ見た目になるとは限りません。品番どおりの再現はお約束できません</li>
+            <li>仕上表の色や柄は言葉で指定し、施工事例の写真は見た目の手本として使うため、採用する商品と同じ見た目になるとは限りません。品番どおりの再現はお約束できません</li>
+            <li>仕上表と施工事例の写真で色や設備が違うと、写真の側に寄って描かれることがあります。設備の形が、手本の写真に写った製品に似ることもあります</li>
             <li>寸法や設備の正確さを保証するものではありません。施主さまにお見せするときも、完成イメージであることをお伝えください</li>
             <li>動画の中の「AI生成」の表示は消さずにお使いください</li>
             <li>音（BGM・環境音・効果音）もAIで作ったものです。環境音は部屋の中の静かな空気の音だけで、建てる場所の周りの音ではありません</li>
@@ -244,7 +246,7 @@ const contact = KOUMAE.contactUrl;
           <div>
             <h3>ご利用の条件</h3>
             <ul class="dot-list">
-              <li>お送りいただく図面・仕上表・写真は、ご依頼者さまが使う権利をお持ちのもの（自社のプラン、施主さまの了承済みのものなど）に限ります</li>
+              <li>お送りいただく図面・仕上表・写真は、ご依頼者さまが使う権利をお持ちのもの（自社のプラン、施主さまの了承済みのものなど）に限ります。施工事例の写真は、外部の画像生成サービスに渡すことも含めて、施主さまの了承を得たものをお送りください</li>
               <li>納品した動画は、ご依頼者さまの提案・説明と、自社サイトやSNSでの紹介にお使いいただけます。再販売や素材としての配布はできません</li>
               <li>納品した動画をAIの学習に使うことと、AI生成の表示を消して公開することはお控えください</li>
               <li>動画の音だけを取り出して、別の用途に使うことはご遠慮ください</li>
@@ -252,8 +254,8 @@ const contact = KOUMAE.contactUrl;
           </div>
           <div>
             <h3>お預かりする図面の扱い</h3>
-            <p>映像の生成は、手元のPCで動かしている動画生成AI「MiniMax H3」で行います。音は、手元のPCで動かしている音声生成AI「Stable Audio 3」で作ります（Powered by Stability AI）。図面の読み取りと仕上がりの確認には、AIアシスタントを使います。部屋ごとの完成イメージの画像は、外部の画像生成サービス（OpenAI）で作ります。渡すのは、図面から作った立体の下描き（色の無い面と箱の画像）と、仕上げの色・柄の言葉だけで、図面そのものや施主さまのお名前・住所は渡しません。このサービスは、渡した内容をAIの学習に使わない設定にしています。外部のサービスに渡してよいかは、ご注文の前に確かめます。ご了承いただけない場合は、お引き受けできないことがあります。</p>
-            <p>お預かりした図面・仕上表と制作データは、納品から30日後に削除します。</p>
+            <p>映像の生成は、手元のPCで動かしている動画生成AI「MiniMax H3」で行います。音は、手元のPCで動かしている音声生成AI「Stable Audio 3」で作ります（Powered by Stability AI）。図面の読み取りと仕上がりの確認には、AIアシスタントを使います。部屋ごとの完成イメージの画像は、外部の画像生成サービス（OpenAI）で作ります。渡すのは、図面から作った立体の下描き（色の無い面と箱の画像）と、仕上げの色・柄の言葉と、手本にする施工事例の写真で、図面そのものや施主さまのお名前・住所は渡しません。このサービスは、渡した内容（写真を含みます）をAIの学習に使わない設定にしています。外部のサービスに渡してよいかは、ご注文の前に確かめます。ご了承いただけない場合は、お引き受けできないことがあります。</p>
+            <p>お預かりした図面・仕上表・写真と制作データは、納品から30日後に削除します。</p>
           </div>
         </div>
       </div>
@@ -282,7 +284,7 @@ const contact = KOUMAE.contactUrl;
         <p>次の内容をお知らせいただけると、お返事が早くなります。</p>
         <ul class="contact-points">
           <li>建物の種類（平屋・2階建てなど）と延床面積・間取り</li>
-          <li>図面の種類（実施設計図・プラン図など）と、仕上表の有無</li>
+          <li>図面の種類（実施設計図・プラン図など）と、仕上表・施工事例の写真の有無</li>
           <li>動画に入れたい部屋と、ご希望の納期</li>
         </ul>
         <div class="contact-cta">

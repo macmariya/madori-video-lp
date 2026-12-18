@@ -32,7 +32,7 @@ f_pill = font(6, 28)
 pw = d.textlength("工務店・設計事務所さま向け", font=f_pill)
 d.rounded_rectangle((64, 150, 64 + pw + 48, 202), radius=26, fill=ACC)
 d.text((88, 158), "工務店・設計事務所さま向け", font=f_pill, fill=WHITE)
-d.text((64, 236), "図面と仕上表から作る", font=font(6, 50), fill=WHITE)
+d.text((64, 236), "図面・仕上表・施工事例から作る", font=font(6, 50), fill=WHITE)   # 2026-12-18 に「図面と仕上表から作る」から替えた（施工事例の写真を見た目の手本にする説明へ）
 d.text((58, 298), "着工前の", font=font(8, 72), fill=WHITE)
 d.text((58, 372), "完成イメージ動画", font=font(8, 72), fill=WHITE)
 d.text((66, 478), "まだ建っていない家を、部屋を歩いて見て回る映像に", font=font(6, 32), fill=(235, 238, 242))

@@ -245,10 +245,10 @@ const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || '1x00000000000000000
     if (builder) builder.checked = true;
     if ([...sel.options].some((o) => o.value === 'unknown')) sel.value = 'unknown';
     const msg = form.elements.namedItem('message');
-    if (msg && !msg.value) msg.value = '【着工前の完成イメージ動画（図面と仕上表から）のご相談】\n';
+    if (msg && !msg.value) msg.value = '【着工前の完成イメージ動画（図面・仕上表・施工事例の写真から）のご相談】\n';
     const note = document.createElement('p');
     note.className = 'note note-strong';
-    note.textContent = '着工前の完成イメージ動画（図面と仕上表から作るもの）のご相談として承ります。室内写真の枚数は「まだ分からない」のままで構いません。建物の規模と、動画に入れたい部屋をご質問・ご要望の欄にお書きください。料金は図面を拝見してお見積りします。';
+    note.textContent = '着工前の完成イメージ動画（図面・仕上表と、見た目の手本にする施工事例の写真から作るもの）のご相談として承ります。写真の枚数は「まだ分からない」のままで構いません。建物の規模と、動画に入れたい部屋をご質問・ご要望の欄にお書きください。料金は図面を拝見してお見積りします。';
     form.prepend(note);
     // 流入元を残す（source_page は普段 /contact/ だけになる。PHP はこの印で控えの「料金の目安」の文面を替える）
     set('source_page', location.pathname + '?plan=koumae');
