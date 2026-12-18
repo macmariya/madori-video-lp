@@ -24,6 +24,11 @@ ffmpeg -v error -y -ss 5.5 -i "$LDK" -frames:v 1 -vf "crop=1280:720:0:8" -q:v 3 
 # YouTube の制作例のポスター（クリックで iframe を読み込む）。完成版は LDK の間ずっとテロップが出ているので、テロップを入れる前のクリップから取る
 ffmpeg -v error -y -ss 8.5 -i "$LDK" -frames:v 1 -vf "crop=1280:720:0:8,scale=960:540:flags=lanczos" -q:v 4 "$OUT/koumae-yt.jpg"
 
+# 縦型の版のポスター（トップの short-* と同じ 360x640）。縦版は 18 秒（LDK のテロップが出ている全景）。
+# 2026-12-18 に v3 のローカル素材をゴミ箱へ移したので、縦版は NAS の Movies/間取り図動画/20261216_架空平屋着工前v3_素材.tar から取り出して使った
+SHORT_SRC="$SRC/50_Deliverables/$SL/${SL}_v6_縦.mp4"
+if [ -f "$SHORT_SRC" ]; then ffmpeg -v error -y -ss 18 -i "$SHORT_SRC" -frames:v 1 -vf scale=360:640:flags=lanczos -q:v 4 "$OUT/short-koumae.jpg"; else echo "縦版が無いので short-koumae.jpg は作り直さない（素材 tar から戻す）: $SHORT_SRC" >&2; fi
+
 # お送りいただく資料の例: 平面図（V4 で直した後の図。make_plans.py で描き直して同じ画素なのを 2026-12-18 に確かめた）
 ffmpeg -v error -y -i "$SRC/10_Input/$SL/plan.png" -vf "scale=1200:-2:flags=lanczos" -q:v 3 "$OUT/koumae-plan.jpg"   # sips は EXIF を書くので ffmpeg で
 

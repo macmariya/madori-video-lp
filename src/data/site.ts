@@ -164,6 +164,10 @@ export const KOUMAE_VIDEO: Video = {
   poster: '/media/koumae-yt.jpg',
 };
 
+// 制作例の縦型の版（v6 を /make-madori-shorts で並べ直したもの。1080×1920・115.17 秒、2026-12-18 にユーザーが試写 OK）。
+// YouTube ショートは限定公開（https://youtube.com/shorts/b7NMJee5RqE。2026-12-18 にユーザーがアップロード）。トップの SHORTS と同じく、埋め込まずにリンクだけ置く
+export const KOUMAE_SHORT: Short = { id: 'b7NMJee5RqE', label: '平屋2LDK', meta: '約115秒・架空物件', poster: '/media/short-koumae.jpg' };
+
 // 制作例で使った仕上表（blog-vault 10_Input/20261216_架空平屋着工前v3/仕上表.md。V4 で直した後の値）から、見た目を決めた主な行を抜き出す
 export const KOUMAE_FINISH = [
   { k: '床', v: '明るいナチュラルなオーク色のフローリング。木目は細かく、つやは控えめ' },

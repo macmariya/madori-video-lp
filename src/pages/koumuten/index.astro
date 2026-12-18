@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import YouTube from '../../components/YouTube.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
-import { SITE, KOUMAE, KOUMAE_VIDEO, KOUMAE_FINISH, KOUMAE_FLOW, KOUMAE_FAQ } from '../../data/site';
+import { SITE, KOUMAE, KOUMAE_VIDEO, KOUMAE_SHORT, KOUMAE_FINISH, KOUMAE_FLOW, KOUMAE_FAQ } from '../../data/site';
 const contact = KOUMAE.contactUrl;
 ---
 <Base
@@ -76,6 +76,18 @@ const contact = KOUMAE.contactUrl;
             <p>玄関からホールを通ってLDKへ入り、リビングとキッチンを見てから、前室を通ってトイレ・洗面脱衣室・浴室、主寝室、洋室の順に回ります。各部屋に部屋名のテロップ、冒頭に間取り図と歩く順路のカードを入れ、最後に寝室からトイレ・洗面脱衣室・台所までの図面上の距離、この間取りのポイント、動画で分かること・分からないことのカードを入れています。</p>
           </div>
         </div>
+
+        <h3 class="sub-heading">縦型（ショート・リール向け）の版</h3>
+        <p class="ex-lead">上の動画を、スマホの縦の画面に並べ直した版です。ご希望があれば無料でお付けします。画像を押すとYouTubeのショートが開きます。</p>
+        <ul class="short-list">
+          <li>
+            <a class="short-card" href={`https://www.youtube.com/shorts/${KOUMAE_SHORT.id}`} target="_blank" rel="noopener">
+              <img src={KOUMAE_SHORT.poster} alt={`${KOUMAE_SHORT.label}の制作例の縦型の版。上に物件名、中にLDKの映像、下に間取り図と歩く順路`} width="360" height="640" loading="lazy" decoding="async" />
+              <span class="example-label">{KOUMAE_SHORT.label}</span>
+              <span class="example-meta">{KOUMAE_SHORT.meta}</span>
+            </a>
+          </li>
+        </ul>
 
         <h3 class="sub-heading">この例で使った資料</h3>
         <div class="koumae-input">
