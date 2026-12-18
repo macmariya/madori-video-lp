@@ -5,7 +5,7 @@ import FlowExample from '../components/FlowExample.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import {
-  SITE, MAIN_VIDEO, SIZE_VIDEOS, SHORTS, PRICES, OPTIONS, DELIVERABLES, FLOW, FAQ,
+  SITE, KOUMAE, MAIN_VIDEO, SIZE_VIDEOS, SHORTS, PRICES, OPTIONS, DELIVERABLES, FLOW, FAQ,
 } from '../data/site';
 ---
 <Base>
@@ -25,27 +25,52 @@ import {
       ></video>
       <div class="hero-shade"></div>
       <div class="wrap hero-inner">
-        <p class="pill">不動産会社・工務店さま向け</p>
-        <h1 class="hero-title">
-          <span class="hero-title-sub">室内写真から作る</span>
-          AI内覧動画
+        <p class="pill">不動産会社・工務店・設計事務所さま向け</p>
+        <h1 class="hero-title hero-title-hub">
+          <span class="hero-title-sub">室内写真や図面から作る</span>
+          {SITE.brand}
         </h1>
         <p class="hero-lead">
-          お手持ちの室内写真と間取り図から、部屋の中を歩いて見て回る「内覧イメージ動画」をお作りします。動画の撮影に行かずに物件紹介の動画を用意したい、不動産会社さま・工務店さま・リフォーム会社さま向けのサービスです。
+          建っている物件の内覧動画と、まだ建っていない家の完成イメージ動画を、AIでお作りします。どちらも部屋の中を歩いて見て回る映像です。
         </p>
-        <ul class="hero-facts">
-          <li><span class="fact-k">料金</span><span class="fact-v">写真6枚まで 8,000円</span></li>
-          <li><span class="fact-k">納期</span><span class="fact-v">初稿まで 3営業日</span></li>
-          <li><span class="fact-k">対応</span><span class="fact-v">石川県から全国</span></li>
-        </ul>
-        <div class="hero-cta">
-          <a class="btn btn-accent" href={SITE.contactUrl}>無料で見積もりを依頼する</a>
-          <a class="btn btn-ghost" href="#examples">制作例を見る</a>
+        <div class="service-pick">
+          <div class="service-card service-card-main">
+            <p class="service-tag">建っている物件</p>
+            <h2 class="service-name"><span>室内写真から作る</span>AI内覧動画</h2>
+            <p class="service-text">お手持ちの室内写真と間取り図から作ります。動画の撮影に行かずに物件紹介の動画を用意したい、不動産会社さま・工務店さま・リフォーム会社さま向けです。</p>
+            <ul class="hero-facts">
+              <li><span class="fact-k">料金</span><span class="fact-v">写真6枚まで 8,000円</span></li>
+              <li><span class="fact-k">納期</span><span class="fact-v">初稿まで 3営業日</span></li>
+            </ul>
+            <div class="hero-cta">
+              <a class="btn btn-accent" href={SITE.contactUrl}>無料で見積もりを依頼する</a>
+              <a class="btn btn-ghost" href="#how">詳しく見る</a>
+            </div>
+          </div>
+          <div class="service-card">
+            <p class="service-tag">まだ建っていない家</p>
+            <h2 class="service-name"><span>図面・仕上表・施工事例から作る</span>着工前の完成イメージ動画</h2>
+            <p class="service-text">平面図と仕上表から、施工事例の写真を見た目の手本にして作ります。契約前のご提案や、着工前の仕様の確認に。工務店さま・設計事務所さま向けです。</p>
+            <ul class="hero-facts">
+              <li><span class="fact-k">料金</span><span class="fact-v">図面を拝見してお見積り</span></li>
+            </ul>
+            <div class="hero-cta">
+              <a class="btn btn-ghost" href={KOUMAE.path}>詳しく見る</a>
+            </div>
+          </div>
         </div>
+        <p class="hero-area">対応地域：石川県から全国</p>
       </div>
       <p class="ai-badge">AI生成映像</p>
-      <p class="hero-caption">映像は架空の物件（図面・室内写真もAIで生成）の制作例です</p>
+      <p class="hero-caption">背景の映像は、AI内覧動画の制作例（架空の物件。図面・室内写真もAIで生成）です</p>
     </section>
+
+    <!-- ここから下は内覧動画の案内 -->
+    <div class="service-band">
+      <div class="wrap">
+        <p>ここから下は、<strong>室内写真から作るAI内覧動画</strong>のご案内です。まだ建っていない家の動画は、<a href={KOUMAE.path}>着工前の完成イメージ動画</a>のページをご覧ください。</p>
+      </div>
+    </div>
 
     <!-- 写真 → 映像 -->
     <section class="section" id="how">

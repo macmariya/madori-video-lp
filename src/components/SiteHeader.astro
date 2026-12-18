@@ -8,12 +8,13 @@ const NAV = [
   { href: '/#price', label: '料金' },
   { href: '/#flow', label: '流れ' },
   { href: '/#faq', label: '質問' },
+  { href: '/koumuten/', label: '着工前の動画' },
 ];
 const { cta = true, contactHref = SITE.contactUrl, nav = NAV } = Astro.props;
 ---
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/">AI内覧動画<span class="brand-sub">{SITE.operator}</span></a>
+    <a class="brand" href="/">{SITE.brand}<span class="brand-sub">{SITE.operator}</span></a>
     <nav class="header-nav" aria-label="サイト内">
       {nav.map((n) => <a href={n.href}>{n.label}</a>)}
     </nav>

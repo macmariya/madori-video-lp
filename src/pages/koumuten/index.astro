@@ -1,5 +1,5 @@
 ---
-// 工務店・設計事務所向け: 図面と仕上表から作る、着工前の完成イメージ動画（2026-12-14 追加）。
+// 工務店・設計事務所向け: 図面・仕上表・施工事例の写真から作る、着工前の完成イメージ動画（2026-12-14 追加。2026-12-18 に施工事例の写真を手本にする説明へ書き直した）。
 // データと書かないことは src/data/site.ts の KOUMAE の節。料金は載せない（お見積り）。
 import Base from '../../layouts/Base.astro';
 import YouTube from '../../components/YouTube.astro';
@@ -21,6 +21,7 @@ const contact = KOUMAE.contactUrl;
     { href: '#variant', label: '比較' },
     { href: '#flow', label: '流れ' },
     { href: '#faq', label: '質問' },
+    { href: '/', label: '内覧動画' },
   ]} />
 
   <main>

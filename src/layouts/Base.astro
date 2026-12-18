@@ -13,26 +13,36 @@ interface Props {
 const { title = SITE.title, description = SITE.description, path = '/', noindex = false, jsonLd: withJsonLd = true, ogImage = '/ogp-move.jpg' } = Astro.props;
 const canonical = new URL(path, SITE.url).href;
 
+// トップだけに出す。2026-12-18 に 2 つのサービスを並べた（着工前の完成イメージ動画は料金をお見積りにしているので Offer を付けない）
+const provider = { '@type': 'Organization', name: SITE.operator, url: SITE.businessUrl, email: SITE.mail };
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: '室内写真から作るAI内覧動画',
-  serviceType: '不動産の内覧イメージ動画制作',
-  description: SITE.description,
-  url: SITE.url,
-  areaServed: { '@type': 'Country', name: '日本' },
-  provider: {
-    '@type': 'Organization',
-    name: SITE.operator,
-    url: SITE.businessUrl,
-    email: SITE.mail,
-  },
-  offers: {
-    '@type': 'Offer',
-    price: 8000,
-    priceCurrency: 'JPY',
-    description: '写真6枚まで。7枚目から1枚ごとに1,000円',
-  },
+  '@graph': [
+    {
+      '@type': 'Service',
+      name: '室内写真から作るAI内覧動画',
+      serviceType: '不動産の内覧イメージ動画制作',
+      description: 'お手持ちの室内写真と間取り図から、部屋の中を歩いて見て回るAI内覧動画を制作します。料金は写真の枚数で決まり、6枚まで8,000円、初稿は3営業日。',
+      url: SITE.url,
+      areaServed: { '@type': 'Country', name: '日本' },
+      provider,
+      offers: {
+        '@type': 'Offer',
+        price: 8000,
+        priceCurrency: 'JPY',
+        description: '写真6枚まで。7枚目から1枚ごとに1,000円',
+      },
+    },
+    {
+      '@type': 'Service',
+      name: '着工前の完成イメージ動画',
+      serviceType: '住宅の完成イメージ動画制作',
+      description: 'まだ建っていない家を、平面図と仕上表から、施工事例の写真を見た目の手本にして、部屋の中を歩いて見て回るAIの完成イメージ動画にします。料金は図面を拝見してお見積りします。',
+      url: new URL('/koumuten/', SITE.url).href,
+      areaServed: { '@type': 'Country', name: '日本' },
+      provider,
+    },
+  ],
 };
 ---
 <!doctype html>

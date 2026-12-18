@@ -156,6 +156,44 @@ ul, ol { margin: 0; padding: 0; }
   .fact-v { font-size: 14px; line-height: 1.45; }
 }
 
+/* トップのヒーロー: 2 つのサービスを選ぶ（2026-12-18） */
+.hero-title-hub { font-size: clamp(40px, 6vw, 72px); }
+.hero:has(.service-pick) .hero-inner { padding: 44px 0 64px; }
+.hero:has(.service-pick) .pill { margin-bottom: 14px; }
+.hero-title-hub + .hero-lead { margin-top: 14px; }
+.hero-title-hub + .hero-lead { margin-bottom: 24px; }
+.service-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 1040px; }
+.service-card {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 24px 24px;
+  background: rgb(18 26 40 / 0.55);
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: var(--radius);
+  backdrop-filter: blur(6px);
+}
+.service-card-main { border: 2px solid var(--accent); }
+.service-tag { margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: rgb(255 255 255 / 0.8); }
+.service-card-main .service-tag { color: #ffb27a; }
+.service-name { margin: 0 0 10px; font-size: clamp(24px, 2.6vw, 30px); font-weight: 900; line-height: 1.25; color: #fff; }
+.service-name span { display: block; font-size: 15px; font-weight: 700; margin-bottom: 4px; letter-spacing: 0.04em; }
+.service-text { margin: 0 0 16px; font-size: 15px; color: rgb(255 255 255 / 0.9); }
+.service-card .hero-facts { margin-bottom: 18px; }
+.service-card .hero-cta { margin-top: auto; }
+.hero-area { margin: 16px 0 0; font-size: 14px; color: rgb(255 255 255 / 0.85); }
+.service-band { background: var(--navy); color: #fff; padding: 18px 0; }
+.service-band p { margin: 0; font-size: 15px; }
+.service-band a { color: #ffb27a; font-weight: 700; }
+@media (max-width: 900px) {
+  .service-pick { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .hero:has(.service-pick) .hero-inner { padding-top: 60px; }   /* 右上の「AI生成映像」の表示と見出しの帯が重ならないように */
+  .service-card { padding: 18px 16px 20px; }
+  .service-card .hero-facts { grid-template-columns: repeat(2, 1fr); }
+  .service-card .hero-facts:has(li:only-child) { grid-template-columns: 1fr; }
+}
+
 /* セクション共通 */
 .section { padding: 96px 0; }
 .section-tint { background: var(--bg-tint); }
