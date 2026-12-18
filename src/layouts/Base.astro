@@ -10,7 +10,7 @@ interface Props {
   jsonLd?: boolean;   // サービスの構造化データを出すか（トップだけ）
   ogImage?: string;   // OGP 画像（1200×630）。30 日のキャッシュがあるので、作り直すときは名前を変える
 }
-const { title = SITE.title, description = SITE.description, path = '/', noindex = false, jsonLd: withJsonLd = true, ogImage = '/ogp-move.jpg' } = Astro.props;
+const { title = SITE.title, description = SITE.description, path = '/', noindex = false, jsonLd: withJsonLd = true, ogImage = '/ogp-top.jpg' } = Astro.props;
 const canonical = new URL(path, SITE.url).href;
 
 // トップだけに出す。2026-12-18 に 2 つのサービスを並べた（着工前の完成イメージ動画は料金をお見積りにしているので Offer を付けない）
